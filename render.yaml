@@ -1,0 +1,71 @@
+services:
+  - type: web
+    name: kalaa-artisan-marketplace
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: DEMO_MODE
+        value: "false"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_FILE
+        value: ./data/kalaa.sqlite
+      - key: UPLOADS_DIR
+        value: ./data/uploads
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: kalaa-images
+      - key: SUPABASE_RECORDS_TABLE
+        value: kalaa_records
+      - key: SUPABASE_SESSIONS_TABLE
+        value: kalaa_sessions
+      - key: SUPABASE_BOOTSTRAP_FROM_LOCAL
+        value: "true"
+      - key: IMAGE_STORAGE_URL
+        sync: false
+      - key: IMAGE_STORAGE_TOKEN
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        sync: false
+      - key: OPENROUTER_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: OPENROUTER_STT_MODEL
+        value: openai/whisper-1
+      - key: OPENROUTER_TTS_MODEL
+        value: fish-audio/s2.1-pro-free:free
+      - key: OPENROUTER_TTS_VOICE
+        value: default
+      - key: EMAIL_API_URL
+        sync: false
+      - key: EMAIL_API_TOKEN
+        sync: false
+      - key: PAYMENT_PROVIDER
+        sync: false
+      - key: PAYMENT_API_URL
+        sync: false
+      - key: PAYMENT_API_TOKEN
+        sync: false
+      - key: PAYMENT_REFUND_URL
+        sync: false
+      - key: SHIPPING_PROVIDER
+        sync: false
+      - key: SHIPPING_API_URL
+        sync: false
+      - key: SHIPPING_API_TOKEN
+        sync: false

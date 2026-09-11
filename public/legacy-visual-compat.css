@@ -1,0 +1,54 @@
+
+/* KALAA old-UI compatibility layer.
+   This file only bridges markup that exists in the current app but did not exist in the old UI.
+   It deliberately contains no interaction or feature logic. */
+.home-shell { min-height: 100vh; height: auto; overflow: visible; background: var(--paper); }
+.app-shell-inner { background: transparent; }
+.home-container { height: auto; max-width: 1280px; padding: 0 34px 64px; display: block; }
+/* The current build has an optional Stillwater video backdrop. The old UI did not use it,
+   so hide the decorative layer while keeping the JS/video lifecycle untouched. */
+.bg-video, .scrim, .blur-mask, .internal-backdrop { display: none !important; }
+.editorial-footer { display: none !important; }
+/* Map the current enhanced hero wrapper to the old hero surface without changing actions. */
+.editorial-hero { background: var(--ink); border-radius: 26px; color: var(--white); display: block; margin-top: 18px; min-height: 460px; overflow: hidden; position: relative; text-align: left; }
+.hero-content { padding: 75px 55px; position: relative; z-index: 2; max-width: 720px; margin: 0; }
+.hero-kicker { border: 0; background: transparent; border-radius: 0; padding: 0; color: #f7bc9e; font: inherit; letter-spacing: .15em; text-transform: uppercase; }
+.kicker-dot { background: #f7bc9e; width: 7px; height: 7px; }
+.editorial-title { color: var(--white); font-family: 'Playfair Display', Georgia, serif; font-size: clamp(42px, 5vw, 73px); font-weight: 400; letter-spacing: -.055em; line-height: .98; margin: 20px 0 22px; max-width: 660px; text-shadow: none; }
+.editorial-subline { color: #c2d0ca; font-size: 17px; line-height: 1.65; max-width: 540px; margin: 0; }
+.editorial-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; justify-content: flex-start; }
+.editorial-primary { min-height: 44px; border-radius: 10px; padding: 11px 16px; font-family: inherit; }
+.editorial-ghost { background: transparent; border: 1px solid #526864; border-radius: 10px; color: #fff; padding: 11px 16px; font-size: 15px; font-weight: 700; }
+.editorial-ghost:hover { background: #2d4541; color: #fff; }
+.editorial-role-note { margin-top: 20px; color: #c2d0ca; font-size: 11px; letter-spacing: .04em; text-transform: none; }
+.role-dot { background: #f7bc9e; }
+/* The old hero had a decorative right panel. Preserve the visual balance without adding new assets. */
+.editorial-hero::before { background: radial-gradient(circle at 78% 45%, rgba(237,114,91,.85) 0 13%, transparent 14%), radial-gradient(circle at 84% 48%, rgba(112,135,116,.75) 0 30%, transparent 31%), linear-gradient(145deg,#e2a16f,#ed725b 45%,#765c78); content:''; inset: 32px 0 32px 52%; position:absolute; transform:rotate(7deg) scale(1.1); pointer-events:none; }
+.editorial-hero::after { border: 1px solid rgba(255,255,255,.22); border-radius: 50%; content:''; height:360px; position:absolute; right:-60px; top:44px; width:360px; pointer-events:none; }
+/* Current-only AI markup gets the old panel/card language. */
+.ai-hub-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.75fr); gap:18px; }
+.ai-input-row { display:flex; gap:8px; align-items:center; margin-top:10px; }
+.ai-input-row input,.ai-input-row textarea { flex:1; min-width:0; }
+.ai-message { background:#faf8f4; border:1px solid var(--line); border-radius:12px; padding:11px 13px; margin:8px 0; }
+.ai-message.user { background:#eef5ee; }
+.ai-recommendations { margin-top:12px; }
+.ai-rec-row { display:flex; justify-content:space-between; gap:12px; align-items:center; border-top:1px solid var(--line); padding:10px 0; }
+.ai-rec-row small { display:block; color:var(--muted); margin-top:3px; }
+.ai-empty { margin-top:10px; }
+.ai-chat-log { max-height:520px; overflow-y:auto; }
+.ai-header { align-items:flex-start; }
+.ai-header-actions { display:flex; gap:8px; flex-wrap:wrap; }
+@media (max-width:900px) {
+  .home-container { padding:0 22px 50px; }
+  .editorial-hero::before { left:35%; }
+  .ai-hub-grid { grid-template-columns:1fr; }
+}
+@media (max-width:600px) {
+  .home-container { padding:0 16px 42px; }
+  .editorial-hero { min-height:420px; }
+  .hero-content { padding:50px 28px; }
+  .editorial-hero::before { left:10%; opacity:.35; }
+  .editorial-hero::after { opacity:.35; }
+  .ai-input-row { flex-wrap:wrap; }
+  .ai-input-row input,.ai-input-row textarea { width:100%; flex-basis:100%; }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "kalaa-artisan-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KALAA — an AI-assisted marketplace prototype for artisan communities.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "run": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
